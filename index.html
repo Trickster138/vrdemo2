@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>Deep Space Habitat — Module 7</title>
+  <style>
+    /* ---------- Futuristic minimal UI ---------- */
+    html, body {
+      margin: 0; padding: 0; overflow: hidden;
+      background: #04060c; color: #9fc4ff;
+      font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+      -webkit-user-select: none; user-select: none;
+    }
+    canvas { display: block; }
+
+    #hud {
+      position: fixed; top: 18px; left: 20px; z-index: 10;
+      pointer-events: none; line-height: 1.5;
+    }
+    #hud h1 {
+      margin: 0; font-size: 15px; letter-spacing: 4px;
+      color: #cfe6ff; text-transform: uppercase; font-weight: 600;
+      text-shadow: 0 0 12px rgba(90, 160, 255, .8);
+    }
+    #hud p {
+      margin: 4px 0 0; font-size: 11px; letter-spacing: 2px;
+      color: #5f7fae; text-transform: uppercase;
+    }
+    #hud .accent { color: #6fd3ff; }
+
+    #hint {
+      position: fixed; bottom: 84px; left: 0; right: 0; z-index: 10;
+      text-align: center; font-size: 11px; letter-spacing: 2px;
+      color: #56719c; pointer-events: none; text-transform: uppercase;
+    }
+
+    /* Restyle the three.js VR button to match the theme */
+    #VRButton {
+      background: rgba(8, 14, 26, .85) !important;
+      border: 1px solid #2e5f9e !important;
+      color: #9fd0ff !important;
+      font-family: inherit !important; letter-spacing: 3px !important;
+      border-radius: 4px !important; padding: 12px 28px !important;
+    }
+    #VRButton:hover { background: rgba(20, 36, 64, .9) !important; }
+
+    /* Subtle scanline / vignette overlay for the flat-screen preview */
+    #vignette {
+      position: fixed; inset: 0; z-index: 5; pointer-events: none;
+      background: radial-gradient(ellipse at center, transparent 55%, rgba(2,4,10,.7) 100%);
+    }
+  </style>
+
+  <!-- CDN module imports — no npm / build step required -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div id="hud">
+    <h1>Deep Space Habitat</h1>
+    <p>LIVING MODULE 7 &nbsp;//&nbsp; SECTOR K-49 &nbsp;//&nbsp; <span class="accent">ALL SYSTEMS NOMINAL</span></p>
+  </div>
+  <div id="hint">Drag to look &middot; WASD to move &middot; Click glowing buttons &middot; Enter VR on Quest 3</div>
+  <div id="vignette"></div>
+
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
